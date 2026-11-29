@@ -1,0 +1,7 @@
+node_modules/
+.local/
+artifacts/
+dist/
+__pycache__/
+*.pyc
+CONTRACT_HANDOFF_FOR_GPT.md
