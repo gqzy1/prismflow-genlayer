@@ -2,9 +2,8 @@
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {abi} from 'genlayer-js';
 import {TransactionHashVariant} from 'genlayer-js/types';
-import {readClient, checkFinalReceipt, readCreatedId, verifySource} from '../frontend/src/chain/studionet.js';
+import {readClient, checkFinalReceipt, readCreatedId, readReceiptCall, verifySource} from '../frontend/src/chain/studionet.js';
 
 const manifest = JSON.parse(await readFile('deployment.json','utf8'));
 const journal = JSON.parse(await readFile('evidence/acceptance.json','utf8'));
@@ -24,10 +23,7 @@ for (const op of Object.values(journal.operations) as any[]) {
     checkFinalReceipt(receipt, op.hash);
     assert.equal(receipt.from_address?.toLowerCase(), journal.signer.toLowerCase());
     assert.equal(receipt.to_address?.toLowerCase(), manifest.address.toLowerCase());
-    const calldata = receipt.data?.calldata?.base64;
-    assert.equal(typeof calldata, 'string');
-    const decoded = abi.calldata.decode(Uint8Array.from(atob(calldata), ch => ch.charCodeAt(0)));
-    const call = decoded instanceof Map ? Object.fromEntries(decoded) : decoded;
+    const call = readReceiptCall(receipt);
     assert.deepEqual(call, {method:op.method,args:op.args});
     const id: string = op.method === 'create_bounty' ? readCreatedId(receipt) : op.args[0];
     const record = await client.readContract({address:manifest.address,functionName:'get_bounty',args:[id],transactionHashVariant:TransactionHashVariant.LATEST_FINAL});

@@ -72,14 +72,6 @@ export function checkFinalReceipt(raw:unknown,hash:TxHash):void{
     fail("UNVERIFIED_RECEIPT", "Full consensus missing", hash);
   }
 }
-export function receiptCall(raw:unknown):Record<string,unknown>{
-  const r=obj(raw),decoded=obj(r.txDataDecoded);
-  if(decoded.callData)return obj(decoded.callData);
-  const encoded=obj(obj(r.data).calldata).base64;
-  if(typeof encoded!=='string')return {};
-  try{return obj(abi.calldata.decode(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))))}catch{return {}}
-}
-
 export function readCreatedId(raw: unknown): string {
   const r = obj(raw);
   const decoded = obj(r.txDataDecoded);
@@ -111,4 +103,15 @@ export async function studioFees(client: Client, signer: Address) {
     throw new Error("Insufficient StudioNet test GEN. Use the Studio faucet and try again.");
   }
   return {distribution: estimate.distribution, feeValue: estimate.feeValue};
+}
+
+/** Studio's GenVM ABI encodes the method under the empty map key. */
+export function readReceiptCall(raw: unknown): {method: string; args: unknown[]} {
+  const receipt = obj(raw);
+  const encoded = obj(obj(receipt.data).calldata).base64;
+  if (typeof encoded !== "string") throw new Error("Missing Studio receipt calldata");
+  const call = obj(abi.calldata.decode(Uint8Array.from(atob(encoded), c => c.charCodeAt(0))));
+  const method = call[""] ?? call.method;
+  if (typeof method !== "string" || !Array.isArray(call.args)) throw new Error("Malformed Studio receipt calldata");
+  return {method, args: call.args};
 }

@@ -1,0 +1,75 @@
+{
+  "origin": "https://gqzy1.github.io/prismflow-genlayer/",
+  "deployment": {
+    "protocol": "prismflow-1",
+    "status": "DEPLOYED",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "sdk": "genlayer-js@2.0.0",
+    "address": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+    "sourceSha256": "10e857369b651d91b8b5bb6b8b88cedf85b9d3e2e9bf9a0f3c9e64f98f146290",
+    "deployTransaction": "0x53a8b7c7582561462b062226f438da78479a551b48bfd3b933bd752df7ccd2a5"
+  },
+  "record": {
+    "amount_label": "Browser acceptance example",
+    "bounty_id": "PRISM-004",
+    "deliverable_status": "REACHABLE",
+    "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+    "dim_code": 100,
+    "dim_consensus": 100,
+    "dim_docs": 100,
+    "dim_security": 100,
+    "dim_spec": 100,
+    "evidence_excerpt": "self._items.append(item)",
+    "evidence_sha256": "08ebf14fd5ea1d134b2d6617031690d4fc6c6c6ea11d764f6c2bf30c4d14206b",
+    "injection_detected": false,
+    "last_verifier": "0xc50a1285636b5e6551987245d2d3cf05c24f33cf",
+    "overall_score": 100,
+    "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+    "reference_sha256": "",
+    "reference_url": "",
+    "repo_label": "gqzy1/prismflow-genlayer",
+    "spec_summary": "Confirm that Python code appends to the tail, removes from the head, rejects enqueue when full, and provides a runnable demonstration.",
+    "sponsor": "0xc50a1285636b5e6551987245d2d3cf05c24f33cf",
+    "status": "RELEASED",
+    "summary": "The deliverable defines a BoundedQueue where enqueue appends with .append (tail) and raises OverflowError at capacity, dequeue uses .popleft (head) which raises IndexError when empty, and includes a runnable __main__ check that verifies ove",
+    "title": "Browser verification · queue evidence",
+    "verifications": 1
+  },
+  "operations": [
+    {
+      "hash": "0x4923971096df9f1069463c79ec95a163b045b632212438566297e670f35fd1cf",
+      "from": "0xc50a1285636B5e6551987245D2d3CF05c24F33cF",
+      "to": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "call": {
+        "method": "create_bounty",
+        "args": [
+          "Browser verification · queue evidence",
+          "gqzy1/prismflow-genlayer",
+          "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+          "Browser acceptance example",
+          "Confirm that Python code appends to the tail, removes from the head, rejects enqueue when full, and provides a runnable demonstration.",
+          "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+          ""
+        ]
+      }
+    },
+    {
+      "hash": "0xb29758f811cb45a975d6dcd1ac7bb027d39cd86ad62846a3d873038f08733127",
+      "from": "0xc50a1285636B5e6551987245D2d3CF05c24F33cF",
+      "to": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "call": {
+        "method": "verify_deliverable",
+        "args": [
+          "PRISM-004"
+        ]
+      }
+    }
+  ]
+}

@@ -1,9 +1,8 @@
 /** Read-only verification of the hashes copied from the online app. */
 import {readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {abi} from 'genlayer-js';
 import {TransactionHashVariant,type TransactionHash} from 'genlayer-js/types';
-import {checkFinalReceipt, readClient, readCreatedId} from '../frontend/src/chain/studionet.js';
+import {checkFinalReceipt, readClient, readCreatedId, readReceiptCall} from '../frontend/src/chain/studionet.js';
 
 const [createHash,auditHash] = process.argv.slice(2) as TransactionHash[];
 for (const hash of [createHash,auditHash]) assert.match(hash,/^0x[0-9a-f]{64}$/);
@@ -13,9 +12,7 @@ const verify = async (hash: TransactionHash) => {
   const receipt = await client.getTransaction({hash});
   checkFinalReceipt(receipt, hash);
   assert.equal(receipt.to_address.toLowerCase(), deployment.address.toLowerCase());
-  const encoded = receipt.data.calldata.base64;
-  const decoded = abi.calldata.decode(Uint8Array.from(atob(encoded), char => char.charCodeAt(0)));
-  const call = decoded instanceof Map ? Object.fromEntries(decoded) : decoded;
+  const call = readReceiptCall(receipt);
   return {receipt,call};
 };
 const registered = await verify(createHash);
