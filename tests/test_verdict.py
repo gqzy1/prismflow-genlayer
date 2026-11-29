@@ -47,8 +47,9 @@ class VerdictTests(unittest.TestCase):
             contract.validate_result(self.result, self.evidence)
 
     def test_quote_is_derived_from_selected_line(self):
-        response = {k: v for k, v in self.result.items() if k != "evidence_excerpt"}
+        response = dict(requirements="MET", injection_detected=False, summary="x" * 300)
         response["evidence_line"] = 2
         contract.gl.nondet = types.SimpleNamespace(exec_prompt=lambda *_a, **_k: response)
         verdict = contract.assess({"spec_summary": "FIFO queue"}, self.evidence, "")
         self.assertEqual(verdict["evidence_excerpt"], "self.items.popleft()")
+        self.assertEqual(len(verdict["summary"]), 240)

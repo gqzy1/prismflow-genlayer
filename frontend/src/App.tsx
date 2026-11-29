@@ -239,7 +239,7 @@ export function App() {
       {/* L3 Full-Width Ultra-Thin Museum Floating Top Bar */}
       <header
         onPointerMove={handleGlassMove}
-        className="prism-glass fixed inset-x-5 top-4 z-30 flex h-[54px] items-center justify-between rounded-full px-5"
+        className="prism-glass prism-topbar fixed inset-x-5 top-4 z-30 flex h-[54px] items-center justify-between rounded-full px-5"
       >
         {/* Left: Wordmark + Live StudioNet / Preview Pill */}
         <div className="flex items-center gap-3.5">
@@ -343,7 +343,7 @@ export function App() {
             type="button"
             onClick={() => setGalleryMode((v) => !v)}
             title={galleryMode ? t.exitGalleryMode : t.galleryMode}
-            className={`prism-glass-pill hidden h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition md:inline-flex ${
+            className={`prism-glass-pill inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition ${
               galleryMode
                 ? "text-amber-900 ring-1 ring-amber-500/70"
                 : "text-stone-800 hover:bg-white/95"
@@ -354,7 +354,7 @@ export function App() {
             ) : (
               <EyeOff className="h-3.5 w-3.5" />
             )}
-            <span>{galleryMode ? t.exitGalleryMode : t.galleryMode}</span>
+            <span className="hidden md:inline">{galleryMode ? t.exitGalleryMode : t.galleryMode}</span>
           </button>
 
           <button
@@ -438,7 +438,7 @@ export function App() {
       {/* Bottom-Left Floating Milestone Cycle & Filter Capsule */}
       <div
         onPointerMove={handleGlassMove}
-        className="prism-glass fixed bottom-5 left-5 z-20 flex flex-wrap items-center gap-2 rounded-full px-3 py-2"
+        className="prism-glass prism-filters fixed bottom-5 left-5 z-20 flex flex-wrap items-center gap-2 rounded-full px-3 py-2"
       >
         <div className="flex items-center gap-1 border-r border-stone-400/30 pr-2">
           <button

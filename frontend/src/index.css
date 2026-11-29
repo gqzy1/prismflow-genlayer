@@ -172,3 +172,12 @@ body,
   background: rgba(112, 92, 68, 0.28);
   border-radius: 9999px;
 }
+
+@media (max-width: 640px) {
+  .prism-topbar { inset-inline: 0.5rem; top: 0.5rem; padding-inline: 0.5rem; display: grid; height: auto; gap: 0.25rem; padding-block: 0.35rem; border-radius: 1rem; }
+  .prism-topbar > div { min-width: 0; }
+  .prism-topbar > div:last-child { overflow-x: auto; scrollbar-width: none; }
+  .prism-topbar button { flex-shrink: 0; }
+  .prism-filters { inset-inline: 0.5rem; bottom: 0.5rem; border-radius: 1rem; }
+  .prism-dossier { inset: auto 0.5rem 5.5rem; transform: none; max-width: none; width: auto; max-height: 48dvh; }
+}

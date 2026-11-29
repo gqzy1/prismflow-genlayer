@@ -17,7 +17,7 @@ await verifySource(client, manifest.address, manifest.sourceSha256);
 const deploy = await client.getTransaction({hash:manifest.deployTransaction});
 checkFinalReceipt(deploy, manifest.deployTransaction);
 assert.equal(deploy.data?.contract_address?.toLowerCase(), manifest.address.toLowerCase());
-const expected = {'PRISM-001':'RELEASED', 'PRISM-002':'REJECTED', 'PRISM-003':'ESCROWED'};
+const expected = journal.expected as Record<string,string>;
 const verified = new Set();
 for (const op of Object.values(journal.operations) as any[]) {
     const receipt = await client.getTransaction({hash:op.hash});
@@ -29,7 +29,7 @@ for (const op of Object.values(journal.operations) as any[]) {
     const decoded = abi.calldata.decode(Uint8Array.from(atob(calldata), ch => ch.charCodeAt(0)));
     const call = decoded instanceof Map ? Object.fromEntries(decoded) : decoded;
     assert.deepEqual(call, {method:op.method,args:op.args});
-    const id: keyof typeof expected = op.method === 'create_bounty' ? readCreatedId(receipt) : op.args[0];
+    const id: string = op.method === 'create_bounty' ? readCreatedId(receipt) : op.args[0];
     const record = await client.readContract({address:manifest.address,functionName:'get_bounty',args:[id],transactionHashVariant:TransactionHashVariant.LATEST_FINAL});
     assert.equal(record.bounty_id, id);
     if (op.method === 'verify_deliverable') {
@@ -42,12 +42,13 @@ for (const op of Object.values(journal.operations) as any[]) {
         assert.equal(sha256(new Uint8Array(await remote.arrayBuffer())), digest);
       }
       verified.add(id);
-    } else if (id === 'PRISM-003') {
-      assert.equal(record.status, expected[id]);
+    } else if (expected[id] === 'ESCROWED') {
+      assert.equal(record.status, 'ESCROWED');
       assert.equal(record.verifications, 0);
       verified.add(id);
     }
     console.log(id, op.method, op.hash, record.status);
 }
-assert.deepEqual([...verified].sort(), Object.keys(expected));
+assert.deepEqual([...verified].sort(), Object.keys(expected).sort());
+assert.deepEqual(Object.values(expected).sort(), ['ESCROWED','REJECTED','RELEASED']);
 console.log('Deployment, source, receipts, calldata, evidence hashes and latest-final states verified.');

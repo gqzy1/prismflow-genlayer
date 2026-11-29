@@ -4,7 +4,7 @@
   "chainId": 61999,
   "rpc": "https://studio.genlayer.com/api",
   "sdk": "genlayer-js@2.0.0",
-  "address": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
-  "sourceSha256": "0d8da7194b0e4acd3e5a56caf945f61c89450cafec86d77b34d9de6bfd5cd49e",
-  "deployTransaction": "0x5deea23423616873d64168a57cbd0348c6c7e7e0f2e6db1c659f6212f58be737"
+  "address": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+  "sourceSha256": "10e857369b651d91b8b5bb6b8b88cedf85b9d3e2e9bf9a0f3c9e64f98f146290",
+  "deployTransaction": "0x53a8b7c7582561462b062226f438da78479a551b48bfd3b933bd752df7ccd2a5"
 }

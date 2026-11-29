@@ -1,0 +1,100 @@
+{
+  "deployment": {
+    "protocol": "prismflow-1",
+    "status": "DEPLOYED",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "sdk": "genlayer-js@2.0.0",
+    "address": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
+    "sourceSha256": "0d8da7194b0e4acd3e5a56caf945f61c89450cafec86d77b34d9de6bfd5cd49e",
+    "deployTransaction": "0x5deea23423616873d64168a57cbd0348c6c7e7e0f2e6db1c659f6212f58be737"
+  },
+  "commit": "3339a287ef1a21df79dde7568b542bb69d3d523a",
+  "signer": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+  "operations": {
+    "create-bounded": {
+      "method": "create_bounty",
+      "args": [
+        "Bounded FIFO queue",
+        "prismflow evidence examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "Deliver Python code implementing a bounded FIFO queue that rejects enqueue at capacity and dequeues oldest first. Include a runnable example covering overflow and ordering, and document how to run it.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/bounded_queue.py",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/queue-contract.md"
+      ],
+      "phase": "FINALIZED",
+      "hash": "0xbf775487390d00d9a74e9a2f2455d235ca1ef800ee5b513360f62f6b1d36947c",
+      "receipt": {
+        "hash": "0xbf775487390d00d9a74e9a2f2455d235ca1ef800ee5b513360f62f6b1d36947c",
+        "status": 7,
+        "result": 1,
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+            "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+            "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+            "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDE=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDE=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-001",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/bounded_queue.py",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/queue-contract.md",
+        "repo_label": "prismflow evidence examples",
+        "spec_summary": "Deliver Python code implementing a bounded FIFO queue that rejects enqueue at capacity and dequeues oldest first. Include a runnable example covering overflow and ordering, and document how to run it.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Bounded FIFO queue",
+        "verifications": 0
+      }
+    },
+    "audit-bounded": {
+      "method": "verify_deliverable",
+      "args": [
+        "PRISM-001"
+      ],
+      "phase": "SUBMITTED",
+      "hash": "0xecfce9942c147349e28da0d877b22f47f2541eb64fc7f8840d23f15de751c0ab"
+    }
+  }
+}

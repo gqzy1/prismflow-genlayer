@@ -1,0 +1,32 @@
+{
+  "hash": "0xaa7cbeb805fe72b0ef23503118f8758bcb0396646bf73b313c57df0b70cc2df3",
+  "status": "FINALIZED",
+  "result": "MAJORITY_DISAGREE",
+  "execution": "FINISHED_WITH_ERROR",
+  "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+  },
+  "leaders": [
+    {
+      "mode": "leader",
+      "execution": "ERROR",
+      "stderr": "Traceback (most recent call last):\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <module>\n    _give_result(lambda: runner(stage_data))\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/py/libs/_genlayer_runner.py\", line 65, in _give_result\n    res = res_fn()\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <lambda>\n    _give_result(lambda: runner(stage_data))\n                         ~~~~~~^^^^^^^^^^^^\n  File \"/py/libs/genlayer/gl/vm.py\", line 181, in <lambda>\n    'data_leader': cloudpickle.dumps(lambda _: leader_fn()),\n                                               ~~~~~~~~~^^\n  File \"/contract.py\", line 118, in leader\n    return json.dumps(dict(verdict=assess(record, evidence, reference),\n                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 48, in assess\n    return validate_result(result, evidence)\n  File \"/contract.py\", line 62, in validate_result\n    require(type(result[\"summary\"]) is str and 0 < len(result[\"summary\"].strip()) <= 240,\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"LLM_ERROR: invalid summary\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 13, in require\n    raise Exception(message)\nException: LLM_ERROR: invalid summary\n",
+      "eq_outputs": {
+        "0": {
+          "raw": "AmV4aXRfY29kZSAx",
+          "status": "contract_error",
+          "payload": "exit_code 1"
+        }
+      }
+    },
+    {
+      "mode": "validator",
+      "execution": "ERROR",
+      "stderr": ""
+    }
+  ]
+}

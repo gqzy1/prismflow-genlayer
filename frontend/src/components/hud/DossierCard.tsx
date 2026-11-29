@@ -89,7 +89,7 @@ export const DossierCard: React.FC<DossierCardProps> = ({
     return (
       <aside
         onPointerMove={onGlassMove}
-        className="prism-glass fixed right-6 top-1/2 z-20 w-[372px] -translate-y-1/2 rounded-[28px] p-6"
+        className="prism-glass prism-dossier fixed right-6 top-1/2 z-20 w-[372px] -translate-y-1/2 rounded-[28px] p-6"
       >
         <div className="flex items-center gap-3 text-stone-700">
           <Loader2 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
@@ -131,7 +131,7 @@ export const DossierCard: React.FC<DossierCardProps> = ({
   return (
     <aside
       onPointerMove={onGlassMove}
-      className="prism-glass fixed right-6 top-1/2 z-20 flex max-h-[78vh] w-[382px] max-w-[calc(100vw-2.5rem)] -translate-y-1/2 flex-col rounded-[30px] p-5 transition-all duration-300"
+      className="prism-glass prism-dossier fixed right-6 top-1/2 z-20 flex max-h-[78vh] w-[382px] max-w-[calc(100vw-2.5rem)] -translate-y-1/2 flex-col rounded-[30px] p-5 transition-all duration-300"
     >
       {/* Top Dossier Header */}
       <div className="flex items-start justify-between gap-2 border-b border-stone-400/25 pb-3">

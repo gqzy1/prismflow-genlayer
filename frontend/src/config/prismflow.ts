@@ -68,7 +68,7 @@ export const PRISMFLOW_NETWORK = {
  * switches automatically to 100% live genlayer-js on-chain reads & writes.
  */
 export const PRISMFLOW_CONTRACT_ADDRESS =
-  "0xdd35FC32A6312F011A88a994e24a79678Ce762D0" as `0x${string}`;
+  "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06" as `0x${string}`;
 
 export const IS_CONTRACT_CONFIGURED =
   PRISMFLOW_CONTRACT_ADDRESS.toLowerCase() !==

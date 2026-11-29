@@ -87,7 +87,7 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-stone-950/20 p-4 backdrop-blur-[6px]">
       <div
         onPointerMove={onGlassMove}
-        className="prism-glass w-full max-w-[530px] rounded-[28px] p-6"
+        className="prism-glass max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-[530px] rounded-[28px] p-6"
       >
         <div className="flex items-start justify-between gap-3 border-b border-stone-400/25 pb-3.5">
           <div>
@@ -203,6 +203,12 @@ export const CreateBountyModal: React.FC<CreateBountyModalProps> = ({
             </div>
           </div>
 
+          {txFeedback.txHash && txFeedback.targetBountyId === null && (
+            <a className="block break-all text-[10px] text-amber-900 underline" target="_blank" rel="noreferrer"
+              href={PRISMFLOW_NETWORK.explorerUrl + "/tx/" + txFeedback.txHash}>
+              {t.txHashLabel} {txFeedback.txHash}
+            </a>
+          )}
           {(localError || (txFeedback.phase === "FAILED" && txFeedback.error)) && (
             <div className="flex items-start gap-2 rounded-xl border border-rose-300 bg-rose-50/85 px-3 py-2 text-[11px] text-rose-800">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -280,7 +286,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/20 p-4 backdrop-blur-[6px]">
       <div
         onPointerMove={onGlassMove}
-        className="prism-glass w-full max-w-[400px] rounded-[28px] p-6"
+        className="prism-glass max-h-[calc(100dvh-2rem)] overflow-y-auto w-full max-w-[400px] rounded-[28px] p-6"
       >
         <div className="flex items-start justify-between border-b border-stone-400/25 pb-3.5">
           <div>
@@ -300,14 +306,14 @@ export const WalletModal: React.FC<WalletModalProps> = ({
           </button>
         </div>
 
-        {account && activeWallet && (
+        {account && (
           <div className="mt-4 rounded-2xl border border-white/85 bg-white/65 p-3.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                {activeWallet.info.icon ? (
+                {activeWallet?.info.icon ? (
                   <img
                     src={activeWallet.info.icon}
-                    alt={activeWallet.info.name}
+                    alt={activeWallet?.info.name ?? t.sessionWalletName}
                     className="h-6 w-6 rounded-lg"
                   />
                 ) : (
@@ -315,7 +321,7 @@ export const WalletModal: React.FC<WalletModalProps> = ({
                 )}
                 <div>
                   <div className="text-xs font-semibold text-stone-900">
-                    {activeWallet.info.name}
+                    {activeWallet?.info.name ?? t.sessionWalletName}
                   </div>
                   <div className="font-mono text-[11px] text-stone-600">
                     {formatShortAddress(account)}

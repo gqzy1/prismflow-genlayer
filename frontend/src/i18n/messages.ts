@@ -87,6 +87,7 @@ export interface Messages {
   walletDetected: string;
   walletNoneDetected: string;
   sessionWallet: string;
+  sessionWalletName: string;
   walletDisconnect: string;
   walletSwitchNetwork: string;
   gaslessHint: string;
@@ -124,7 +125,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       {
         tag: "STEP 02 · 5-BAND SPECTRAL DISPERSION",
         title: "GenVM Splits Code Into 5 Semantic Bands",
-        desc: "Validators independently fetch the same pinned evidence and score four rubric dimensions. The fifth beam lights after final consensus.",
+        desc: "Validators independently fetch the same pinned evidence and assess requirement coverage and evidence integrity. The fifth beam lights after final consensus.",
       },
       {
         tag: "STEP 03 · ANTI-INJECTION SHIELD",
@@ -153,7 +154,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     recipientLabel: "Contributor",
     deliverableLabel: "LIVE DELIVERABLE SOURCE",
     referenceLabel: "Reference Spec",
-    spectrumTitle: "5-BAND SEMANTIC SPECTRUM",
+    spectrumTitle: "5-BAND EVIDENCE SPECTRUM",
     overallScore: "CONSENSUS SCORE",
     injectionAlertTitle: "PROMPT INJECTION BLOCKED",
     injectionAlertDesc:
@@ -198,6 +199,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     walletModalTitle: "Connect Multi-Wallet",
     walletModalSubtitle: "Auto-discovered via EIP-6963 · StudioNet (61999) · test GEN only",
     walletDetected: "Detected Browser Wallets",
+    sessionWalletName: "Temporary StudioNet wallet",
     sessionWallet: "Create faucet-funded test wallet · session ends on reload",
     walletNoneDetected:
       "No EVM wallet extension detected. Install MetaMask, Rabby, OKX, or Bitget Wallet to sign on-chain transactions.",
@@ -251,7 +253,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       {
         tag: "步骤 02 · 五维光谱色散",
         title: "GenVM 将代码拆解为 5 道语义光谱",
-        desc: "独立验证者抓取同一份固定证据，分别评定四个维度。第五束光在共识最终确认后亮起。",
+        desc: "独立验证者抓取同一份固定证据，分别核验需求覆盖与证据完整性。第五束光在共识最终确认后亮起。",
       },
       {
         tag: "步骤 03 · 反提示词注入护盾",
@@ -280,7 +282,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     recipientLabel: "贡献者地址",
     deliverableLabel: "实时开源交付链接",
     referenceLabel: "参考规范",
-    spectrumTitle: "五维语义光谱评分",
+    spectrumTitle: "五维证据光谱",
     overallScore: "综合共识得分",
     injectionAlertTitle: "已拦截提示词注入攻击",
     injectionAlertDesc:
@@ -325,6 +327,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     walletModalTitle: "多钱包连接",
     walletModalSubtitle: "支持 EIP-6963 自动发现 · StudioNet (61999) 仅使用测试 GEN",
     walletDetected: "已检测到浏览器钱包",
+    sessionWalletName: "StudioNet 临时测试钱包",
     sessionWallet: "创建水龙头测试钱包 · 刷新页面后失效",
     walletNoneDetected:
       "未检测到 EVM 钱包插件。请安装 MetaMask、Rabby、OKX 或 Bitget 钱包以发起链上签名。",

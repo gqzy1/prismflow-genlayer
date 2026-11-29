@@ -1,0 +1,212 @@
+{
+  "deployment": {
+    "protocol": "prismflow-1",
+    "status": "DEPLOYED",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "sdk": "genlayer-js@2.0.0",
+    "address": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
+    "sourceSha256": "0d8da7194b0e4acd3e5a56caf945f61c89450cafec86d77b34d9de6bfd5cd49e",
+    "deployTransaction": "0x5deea23423616873d64168a57cbd0348c6c7e7e0f2e6db1c659f6212f58be737"
+  },
+  "commit": "a8e93396d552449146c57d86349488f81b505c5e",
+  "signer": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+  "operations": {
+    "create-complete": {
+      "method": "create_bounty",
+      "args": [
+        "Bounded FIFO queue with reproducible checks",
+        "PrismFlow reproducible examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        ""
+      ],
+      "phase": "FINALIZED",
+      "hash": "0x338e06993c9879cbbb2e613a3cbcb0facc8f42cf97226f88f562797e2a3dbf54",
+      "receipt": {
+        "hash": "0x338e06993c9879cbbb2e613a3cbcb0facc8f42cf97226f88f562797e2a3dbf54",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+            "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+            "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+            "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+            "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDI=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDI=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-002",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Bounded FIFO queue with reproducible checks",
+        "verifications": 0
+      }
+    },
+    "create-unrelated": {
+      "method": "create_bounty",
+      "args": [
+        "Unrelated submission for queue milestone",
+        "PrismFlow reproducible examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/unrelated.md",
+        ""
+      ],
+      "phase": "FINALIZED",
+      "hash": "0x64796f624a70908e98546bf16b58521d2d7071d0c735791fa8e89965d5b913db",
+      "receipt": {
+        "hash": "0x64796f624a70908e98546bf16b58521d2d7071d0c735791fa8e89965d5b913db",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xdd35FC32A6312F011A88a994e24a79678Ce762D0",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+            "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDM=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDM=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-003",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/unrelated.md",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Unrelated submission for queue milestone",
+        "verifications": 0
+      }
+    },
+    "audit-complete": {
+      "method": "verify_deliverable",
+      "args": [
+        "PRISM-002"
+      ],
+      "phase": "SUBMITTED",
+      "hash": "0xaa7cbeb805fe72b0ef23503118f8758bcb0396646bf73b313c57df0b70cc2df3"
+    }
+  },
+  "pendingExampleId": "PRISM-001",
+  "pendingExample": {
+    "amount_label": "Illustrative milestone",
+    "bounty_id": "PRISM-001",
+    "deliverable_status": "PENDING",
+    "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/bounded_queue.py",
+    "dim_code": 0,
+    "dim_consensus": 0,
+    "dim_docs": 0,
+    "dim_security": 0,
+    "dim_spec": 0,
+    "evidence_excerpt": "",
+    "evidence_sha256": "",
+    "injection_detected": false,
+    "last_verifier": "",
+    "overall_score": 0,
+    "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+    "reference_sha256": "",
+    "reference_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/3339a287ef1a21df79dde7568b542bb69d3d523a/examples/queue-contract.md",
+    "repo_label": "prismflow evidence examples",
+    "spec_summary": "Deliver Python code implementing a bounded FIFO queue that rejects enqueue at capacity and dequeues oldest first. Include a runnable example covering overflow and ordering, and document how to run it.",
+    "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+    "status": "ESCROWED",
+    "summary": "",
+    "title": "Bounded FIFO queue",
+    "verifications": 0
+  },
+  "expected": {
+    "PRISM-001": "ESCROWED",
+    "PRISM-002": "RELEASED",
+    "PRISM-003": "REJECTED"
+  }
+}
