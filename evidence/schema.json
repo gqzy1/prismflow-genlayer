@@ -1,0 +1,83 @@
+{
+  "ctor": {
+    "params": [],
+    "kwparams": {}
+  },
+  "methods": {
+    "create_bounty": {
+      "params": [
+        [
+          "title",
+          "string"
+        ],
+        [
+          "repo_label",
+          "string"
+        ],
+        [
+          "recipient",
+          "string"
+        ],
+        [
+          "amount_label",
+          "string"
+        ],
+        [
+          "spec_summary",
+          "string"
+        ],
+        [
+          "deliverable_url",
+          "string"
+        ],
+        [
+          "reference_url",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "string",
+      "payable": false
+    },
+    "get_bounty": {
+      "params": [
+        [
+          "bounty_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "get_stats": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "dict"
+    },
+    "list_bounties": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": [
+        {
+          "$rep": "dict"
+        }
+      ]
+    },
+    "verify_deliverable": {
+      "params": [
+        [
+          "bounty_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "dict",
+      "payable": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "hash": "0xf524ca9ba5c7e1fc7002138c0a7c599e2ec8042c8a235ac7d9366ef109a56273",
+  "status": "FINALIZED",
+  "result": "MAJORITY_DISAGREE",
+  "execution": "FINISHED_WITH_ERROR",
+  "leaders": [
+    {
+      "mode": "leader",
+      "execution_result": "ERROR",
+      "result": "exit_code 1",
+      "genvm_result": {
+        "stderr": "Traceback (most recent call last):\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <module>\n    _give_result(lambda: runner(stage_data))\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/py/libs/_genlayer_runner.py\", line 65, in _give_result\n    res = res_fn()\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <lambda>\n    _give_result(lambda: runner(stage_data))\n                         ~~~~~~^^^^^^^^^^^^\n  File \"/py/libs/genlayer/gl/vm.py\", line 181, in <lambda>\n    'data_leader': cloudpickle.dumps(lambda _: leader_fn()),\n                                               ~~~~~~~~~^^\n  File \"/contract.py\", line 107, in leader\n    return json.dumps(dict(verdict=assess(record, evidence, reference),\n                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 41, in assess\n    return validate_result(raw, evidence)\n  File \"/contract.py\", line 54, in validate_result\n    require(type(quote) is str and 0 < len(quote.strip()) and len(quote) <= 160 and quote in evidence,\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"LLM_ERROR: evidence not grounded in deliverable\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 13, in require\n    raise Exception(message)\nException: LLM_ERROR: evidence not grounded in deliverable\n",
+        "stdout": "",
+        "raw_error": null,
+        "error_code": null,
+        "error_description": null,
+        "data_fees_consumed": {
+          "message_fee": 0,
+          "nondet_outputs": 0,
+          "execution_data_gas": 0,
+          "submitted_messages": 0,
+          "submitted_messages_count": 0
+        },
+        "data_fees_remaining": {
+          "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "execution_data_gas": 630816000000000,
+          "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "submitted_messages_count": 20
+        },
+        "fee_policy_snapshot": {
+          "intrinsic_gas": 21000,
+          "extra_exec_gas": 210000,
+          "gen_per_time_unit": 1,
+          "receipt_gas_price": 250000000,
+          "storage_unit_price": 250000000,
+          "bootloader_overhead": 60000,
+          "max_messages_per_tx": 0,
+          "gas_per_changed_slot": 1000,
+          "max_commit_timeunits": 600,
+          "max_eq_outputs_bytes": 0,
+          "min_commit_timeunits": 30,
+          "calldata_gas_per_byte": 16,
+          "max_propose_timeunits": 600,
+          "min_propose_timeunits": 30,
+          "receipt_wrapper_bytes": 1024,
+          "time_unit_overlay_bps": 1500,
+          "max_allocated_messages": 20,
+          "min_external_gas_limit": 0,
+          "fixed_message_reveal_gas": 100000,
+          "fixed_propose_receipt_gas": 210000,
+          "max_allocation_tree_depth": 5,
+          "default_external_gas_limit": 500000,
+          "max_submitted_messages_bytes": 0,
+          "enforce_v06_submission_config": 1
+        },
+        "data_fee_bucket_totals": {
+          "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "execution_data_gas": 630816000000000,
+          "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "submitted_messages_count": 20
+        }
+      }
+    },
+    {
+      "mode": "validator",
+      "execution_result": "ERROR",
+      "result": "exit_code 1",
+      "genvm_result": {
+        "stderr": "",
+        "stdout": "",
+        "raw_error": null,
+        "error_code": null,
+        "error_description": null,
+        "data_fees_consumed": {
+          "message_fee": 0,
+          "nondet_outputs": 0,
+          "execution_data_gas": 0,
+          "submitted_messages": 0,
+          "submitted_messages_count": 0
+        },
+        "data_fees_remaining": {
+          "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "execution_data_gas": 630816000000000,
+          "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "submitted_messages_count": 20
+        },
+        "data_fee_bucket_totals": {
+          "message_fee": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "nondet_outputs": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "execution_data_gas": 630816000000000,
+          "submitted_messages": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "submitted_messages_count": 20
+        }
+      }
+    }
+  ]
+}
