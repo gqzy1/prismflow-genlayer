@@ -424,7 +424,9 @@ export function App() {
                 : hoveredBeam.dimension.labelEn}
             </span>
             <span className="font-mono text-[11px] font-bold text-stone-900">
-              {hoveredBeam.score > 0 ? `${hoveredBeam.score}/100` : "—"}
+              {demoOpen || chain.isShowcaseMode ? (locale === "zh" ? "演示" : "Illustrative") : hoveredBeam.dimension.key === "dim_consensus"
+                ? (hoveredBeam.score > 0 ? (locale === "zh" ? "已确认" : "Finalized") : "—")
+                : (selectedBounty?.verifications ? `${hoveredBeam.score}/100` : "—")}
             </span>
           </div>
           <p className="mt-1 text-[11px] leading-snug text-stone-600">

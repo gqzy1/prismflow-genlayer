@@ -218,7 +218,7 @@ export const DossierCard: React.FC<DossierCardProps> = ({
                     <span className="font-serif text-[12px] font-bold tracking-[0.12em] uppercase">
                       {t.sealLabels[bounty.status] ?? bounty.status}
                     </span>
-                    {bounty.overall_score > 0 && (
+                    {bounty.verifications > 0 && (
                       <span className="mt-0.5 font-mono text-[10px] font-bold opacity-85">
                         {bounty.overall_score}/100
                       </span>
@@ -327,7 +327,7 @@ export const DossierCard: React.FC<DossierCardProps> = ({
             </span>
             <span className="font-mono text-[10.5px] font-bold text-stone-800">
               {t.overallScore}:{" "}
-              {bounty.overall_score > 0 ? `${bounty.overall_score}%` : "—"}
+              {bounty.verifications > 0 ? `${bounty.overall_score}%` : "—"}
             </span>
           </div>
 
@@ -363,7 +363,10 @@ export const DossierCard: React.FC<DossierCardProps> = ({
                       <span>{label}</span>
                     </span>
                     <span className="font-mono text-[10.5px] font-bold text-stone-700">
-                      {isActiveAudit ? "..." : score > 0 ? `${score}` : "—"}
+                      {isActiveAudit ? "…" : bounty.verifications === 0 ? "—" :
+                        dim.key === "dim_consensus" ? (isShowcaseMode
+                          ? (locale === "zh" ? "演示" : "Illustrative")
+                          : (locale === "zh" ? "已确认" : "Finalized")) : score}
                     </span>
                   </div>
                   <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-300/45">
@@ -383,6 +386,12 @@ export const DossierCard: React.FC<DossierCardProps> = ({
           </div>
         </div>
 
+        {bounty.reference_excerpt && (
+          <div className="border-t border-stone-400/25 pt-2 text-[11px] text-stone-700">
+            {t.referenceLabel} · L{bounty.reference_line}
+            <blockquote className="break-words">{bounty.reference_excerpt}</blockquote>
+          </div>
+        )}
         {/* Live Deliverable Source Link */}
         <div className="space-y-1.5 border-t border-stone-400/25 pt-3">
           <span className="font-mono text-[10px] font-bold tracking-wider text-stone-600">
@@ -442,7 +451,7 @@ export const DossierCard: React.FC<DossierCardProps> = ({
               {bounty.evidence_excerpt && (
                 <div className="border-t border-stone-300/50 pt-2">
                   <div className="font-mono text-[9.5px] font-bold tracking-wider text-stone-500">
-                    {t.evidenceExcerpt}
+                    {t.evidenceExcerpt}{bounty.evidence_line ? ` · L${bounty.evidence_line}` : ""}
                   </div>
                   <p className="mt-0.5 font-mono text-[10.5px] italic text-stone-700">
                     “{bounty.evidence_excerpt}”

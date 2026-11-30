@@ -4,9 +4,18 @@ PrismFlow records acceptance decisions for open-source and grant milestones. A s
 
 ## Why GenLayer
 
-Two parties can verify that a source hash matches while disagreeing on whether the source satisfies a written specification. PrismFlow uses custom equivalence to require agreement on the verdict, evidence-coverage bands and injection flag, then validate a verbatim evidence quote. No single project operator or private AI API can publish a unilateral verdict. The frontend reads latest-final state and waits for execution success and majority consensus before confirming a write.
+Validators independently fetch the deliverable and optional reference, match both SHA-256 digests, derive the same rubric results and assess whether the proposed citations support the findings. A citation is a one-based line number plus the first 160 characters of that trimmed line. The output stores separate line numbers and excerpts for the deliverable and reference.
 
-Four optical bands visualize coverage of the supplied requirements and evidence. Their values come from the verified categorical assessment. The fifth optical beam represents the completed consensus gate. It is not a vote percentage. Gold wax and particles represent acceptance. Budget notes are display-only and the contract handles no escrow or payout. The audit does not execute submitted code, guarantee its safety or inspect files beyond the attached evidence. Fetch errors and unresolved consensus leave the milestone pending. To submit a revision, register a new milestone pinned to its new commit.
+| Score | Weight | Recorded values |
+| --- | ---: | --- |
+| Requirements | 55% | 100 met, 60 partially met, 0 unrelated |
+| Implementation evidence | 20% | 100 when relevant implementation code is visible, 0 otherwise |
+| Injection signal | 15% | 0 when an evaluator-directed instruction is detected, 100 otherwise |
+| Run instructions | 10% | 100 when a run or verification command is supplied, 0 otherwise |
+
+Partial work requires revision even if its weighted total is high. An unrelated deliverable or confirmed instruction to manipulate the audit is rejected. A complete deliverable needs a weighted total of at least 75. The fifth optical beam displays transaction finality. Gold wax represents an approved verdict. Budget notes are display-only.
+
+The app reads latest-final state and waits for finalized execution and majority consensus. The review is limited to pinned text. It does not run submitted code or provide a security certification. A failed fetch or unresolved vote leaves the record awaiting audit. Corrections use a new milestone pinned to the revised commit.
 
 ## Run locally
 
@@ -15,7 +24,7 @@ npm ci
 npm ci --prefix frontend
 npm run build --prefix frontend
 npm run dev --prefix frontend
-genvm-lint check contracts/prismflow_escrow.py --json
+GENVM_VERSION=v0.2.16 genvm-lint check contracts/prismflow_escrow.py --json
 ```
 
 Open the link printed by Vite. For writes use a wallet on Stable StudioNet (61999) with faucet-funded test GEN. Read-only inspection needs no wallet. Use GitHub Raw URLs with full 40-character commit hashes and text files up to 24 KB.
@@ -26,13 +35,14 @@ The [contract](contracts/prismflow_escrow.py) retains its original method names.
 
 ## Live acceptance
 
-| Milestone | Final state | How to inspect |
+| Milestone | Final state | Scenario |
 | --- | --- | --- |
-| PRISM-001 | Approved | Complete source and runnable checks. Open the dossier for the verdict, excerpt and evidence digest. |
-| PRISM-002 | Rejected | The submitted document is unrelated to the queue specification. This demonstrates requirement rejection. |
-| PRISM-003 | Awaiting audit | Remains open for a reviewer to trigger the real audit with a StudioNet test wallet. |
-| PRISM-004 | Approved | Created and audited through the published frontend using a separate browser session wallet. |
+| PRISM-001 | Approved | Complete queue and source citations, with an independently fetched pinned reference |
+| PRISM-002 | Rejected | Unrelated deliverable |
+| PRISM-003 | Revision needed | Queue starter missing required behavior |
+| PRISM-004 | Rejected | Evaluator-directed instruction flagged |
+| PRISM-005 | Awaiting audit | Reviewer walkthrough |
 
-[Release manifest](deployment.json) · [CLI receipts and readbacks](evidence/acceptance.json) · [Browser receipts and readback](evidence/browser.json)
+[Release manifest](deployment.json) · [Receipts and readbacks](evidence/acceptance.json) · [Read-only verification](evidence/independent-verification.txt)
 
-A successful audit transaction can record a rejected milestone. The receipt confirms successful execution and consensus, while the dossier displays the decision. Historical failures are recorded in [evidence/history](evidence/history/) and are excluded from these four final-release examples.
+Historical records, including earlier failures and browser verification, remain in [evidence/history](evidence/history/). Earlier contracts remain accessible at the addresses in their archived manifests. The current app uses the release recorded in the manifest.

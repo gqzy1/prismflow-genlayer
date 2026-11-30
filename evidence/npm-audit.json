@@ -1,0 +1,38 @@
+{
+  "root": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 143,
+      "dev": 31,
+      "optional": 27,
+      "peer": 78,
+      "peerOptional": 0,
+      "total": 251
+    }
+  },
+  "frontend": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 154,
+      "dev": 166,
+      "optional": 53,
+      "peer": 75,
+      "peerOptional": 0,
+      "total": 394
+    }
+  }
+}

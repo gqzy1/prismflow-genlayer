@@ -575,7 +575,7 @@ export const PrismCanvas: React.FC<PrismCanvasProps> = (props) => {
           ctx.globalAlpha = isHovered || isSelected ? 1 : 0.72;
           ctx.font = '700 10px "JetBrains Mono", monospace';
           const labelText =
-            score > 0 ? `${dim.code} · ${score}` : dim.code;
+            p.demoState?.active || dim.key === "dim_consensus" ? dim.code : score > 0 ? `${dim.code} · ${score}` : dim.code;
           const tw = ctx.measureText(labelText).width + 14;
           const tx = tagPt.x - tw / 2;
           const ty = tagPt.y - 10;

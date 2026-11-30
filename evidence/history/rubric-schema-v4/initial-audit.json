@@ -1,0 +1,31 @@
+{
+  "hash": "0x8c293deceb4c7af08716a92ea8490aa3348d144939c1d9e456d0067f7374a203",
+  "status": "FINALIZED",
+  "result": "MAJORITY_DISAGREE",
+  "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+  },
+  "leaders": [
+    {
+      "mode": "leader",
+      "execution": "ERROR",
+      "stderr": "Traceback (most recent call last):\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <module>\n    _give_result(lambda: runner(stage_data))\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/py/libs/_genlayer_runner.py\", line 65, in _give_result\n    res = res_fn()\n  File \"/py/libs/_genlayer_runner.py\", line 193, in <lambda>\n    _give_result(lambda: runner(stage_data))\n                         ~~~~~~^^^^^^^^^^^^\n  File \"/py/libs/genlayer/gl/vm.py\", line 181, in <lambda>\n    'data_leader': cloudpickle.dumps(lambda _: leader_fn()),\n                                               ~~~~~~~~~^^\n  File \"/contract.py\", line 153, in leader\n    return json.dumps(dict(verdict=assessment(record, evidence, reference),\n                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 65, in assessment\n    scores = scored(signals)\n  File \"/contract.py\", line 83, in scored\n    require(finding in (\"MET\", \"PARTIAL\", \"UNRELATED\"), \"LLM_ERROR: invalid requirements\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/contract.py\", line 13, in require\n    raise Exception(message)\nException: LLM_ERROR: invalid requirements\n",
+      "eq": {
+        "0": {
+          "raw": "AmV4aXRfY29kZSAx",
+          "status": "contract_error",
+          "payload": "exit_code 1"
+        }
+      }
+    },
+    {
+      "mode": "validator",
+      "execution": "ERROR",
+      "stderr": ""
+    }
+  ]
+}

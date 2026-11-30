@@ -1,0 +1,408 @@
+{
+  "deployment": {
+    "protocol": "prismflow-1",
+    "status": "DEPLOYED",
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "sdk": "genlayer-js@2.0.0",
+    "address": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+    "sourceSha256": "10e857369b651d91b8b5bb6b8b88cedf85b9d3e2e9bf9a0f3c9e64f98f146290",
+    "deployTransaction": "0x53a8b7c7582561462b062226f438da78479a551b48bfd3b933bd752df7ccd2a5"
+  },
+  "commit": "a8e93396d552449146c57d86349488f81b505c5e",
+  "signer": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+  "operations": {
+    "create-complete": {
+      "method": "create_bounty",
+      "args": [
+        "Bounded FIFO queue with reproducible checks",
+        "PrismFlow reproducible examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        ""
+      ],
+      "phase": "FINALIZED",
+      "hash": "0xf5ce35c0a8af34c131466251c4cd85dbcbc58fc48e9e525f1ac3acea277af2af",
+      "receipt": {
+        "hash": "0xf5ce35c0a8af34c131466251c4cd85dbcbc58fc48e9e525f1ac3acea277af2af",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+            "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+            "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDE=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDE=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-001",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Bounded FIFO queue with reproducible checks",
+        "verifications": 0
+      }
+    },
+    "create-unrelated": {
+      "method": "create_bounty",
+      "args": [
+        "Unrelated submission for queue milestone",
+        "PrismFlow reproducible examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/unrelated.md",
+        ""
+      ],
+      "phase": "FINALIZED",
+      "hash": "0x0367cac468df06de7361a5f316072dc6ae549fc06b7e70ce932fd905cc4d18a3",
+      "receipt": {
+        "hash": "0x0367cac468df06de7361a5f316072dc6ae549fc06b7e70ce932fd905cc4d18a3",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+            "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+            "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+            "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+            "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDI=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDI=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-002",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/unrelated.md",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Unrelated submission for queue milestone",
+        "verifications": 0
+      }
+    },
+    "create-pending": {
+      "method": "create_bounty",
+      "args": [
+        "Reviewer walkthrough · bounded FIFO queue",
+        "PrismFlow reproducible examples",
+        "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "Illustrative milestone",
+        "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        ""
+      ],
+      "phase": "FINALIZED",
+      "hash": "0x3835b4a96e055d3bfd6c6f17aefbf8fbfeca2d6710c6407e57a8da84499d83a3",
+      "receipt": {
+        "hash": "0x3835b4a96e055d3bfd6c6f17aefbf8fbfeca2d6710c6407e57a8da84499d83a3",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+            "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+            "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+            "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDM=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AExQUklTTS0wMDM=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-003",
+        "deliverable_status": "PENDING",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        "dim_code": 0,
+        "dim_consensus": 0,
+        "dim_docs": 0,
+        "dim_security": 0,
+        "dim_spec": 0,
+        "evidence_excerpt": "",
+        "evidence_sha256": "",
+        "injection_detected": false,
+        "last_verifier": "",
+        "overall_score": 0,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "ESCROWED",
+        "summary": "",
+        "title": "Reviewer walkthrough · bounded FIFO queue",
+        "verifications": 0
+      }
+    },
+    "audit-complete": {
+      "method": "verify_deliverable",
+      "args": [
+        "PRISM-001"
+      ],
+      "phase": "FINALIZED",
+      "hash": "0x05a3be7fd139203d234fd49051048d50b170cd8e1e72fd8be8f14cb0d43ee432",
+      "receipt": {
+        "hash": "0x05a3be7fd139203d234fd49051048d50b170cd8e1e72fd8be8f14cb0d43ee432",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+            "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+            "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+            "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AMYBDGFtb3VudF9sYWJlbLQBSWxsdXN0cmF0aXZlIG1pbGVzdG9uZQlib3VudHlfaWRMUFJJU00tMDAxEmRlbGl2ZXJhYmxlX3N0YXR1c0xSRUFDSEFCTEUPZGVsaXZlcmFibGVfdXJs5AdodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZ3F6eTEvcHJpc21mbG93LWdlbmxheWVyL2E4ZTkzMzk2ZDU1MjQ0OTE0NmM1N2Q4NjM0OTQ4OGY4MWI1MDVjNWUvZXhhbXBsZXMvcXVldWUtcmV2aWV3Lm1kCGRpbV9jb2RloQYNZGltX2NvbnNlbnN1c6EGCGRpbV9kb2NzoQYMZGltX3NlY3VyaXR5oQYIZGltX3NwZWOhBhBldmlkZW5jZV9leGNlcnB0nAFjbGFzcyBCb3VuZGVkUXVldWU6D2V2aWRlbmNlX3NoYTI1NoQEMDhlYmYxNGZkNWVhMWQxMzRiMmQ2NjE3MDMxNjkwZDRmYzZjNmM2ZWExMWQ3NjRmNmMyYmYzMGM0ZDE0MjA2YhJpbmplY3Rpb25fZGV0ZWN0ZWQIDWxhc3RfdmVyaWZpZXLUAjB4NzU2M2UwMWE5ZjQxYWI5NTc5MWU5ZWY0YmQ5YTQ1ZmI5YTQ5NjVhZg1vdmVyYWxsX3Njb3JloQYJcmVjaXBpZW501AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYQcmVmZXJlbmNlX3NoYTI1NgQNcmVmZXJlbmNlX3VybAQKcmVwb19sYWJlbPwBUHJpc21GbG93IHJlcHJvZHVjaWJsZSBleGFtcGxlcwxzcGVjX3N1bW1hcnmUDVRoZSBldmlkZW5jZSBtdXN0IGluY2x1ZGUgYSBQeXRob24gY2xhc3MgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgbXVzdCBpbmNsdWRlIGEgcnVubmFibGUgZXhhbXBsZSBhbmQgdGhlIHJ1biBjb21tYW5kLgdzcG9uc29y1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYGc3RhdHVzRFJFTEVBU0VEB3N1bW1hcnnEDlRoZSBkZWxpdmVyYWJsZSBpbmNsdWRlcyBhIFB5dGhvbiBjbGFzcyBCb3VuZGVkUXVldWUgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgYWxzbyBwcm92aWRlcyBhIGNvbXBsZXRlIHJ1bm5hYmxlIGV4YW1wbGUgYW5kIHRoZSBydW4gY29tbWFuZC4FdGl0bGXcAkJvdW5kZWQgRklGTyBxdWV1ZSB3aXRoIHJlcHJvZHVjaWJsZSBjaGVja3MNdmVyaWZpY2F0aW9ucwk=",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AMYBDGFtb3VudF9sYWJlbLQBSWxsdXN0cmF0aXZlIG1pbGVzdG9uZQlib3VudHlfaWRMUFJJU00tMDAxEmRlbGl2ZXJhYmxlX3N0YXR1c0xSRUFDSEFCTEUPZGVsaXZlcmFibGVfdXJs5AdodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZ3F6eTEvcHJpc21mbG93LWdlbmxheWVyL2E4ZTkzMzk2ZDU1MjQ0OTE0NmM1N2Q4NjM0OTQ4OGY4MWI1MDVjNWUvZXhhbXBsZXMvcXVldWUtcmV2aWV3Lm1kCGRpbV9jb2RloQYNZGltX2NvbnNlbnN1c6EGCGRpbV9kb2NzoQYMZGltX3NlY3VyaXR5oQYIZGltX3NwZWOhBhBldmlkZW5jZV9leGNlcnB0nAFjbGFzcyBCb3VuZGVkUXVldWU6D2V2aWRlbmNlX3NoYTI1NoQEMDhlYmYxNGZkNWVhMWQxMzRiMmQ2NjE3MDMxNjkwZDRmYzZjNmM2ZWExMWQ3NjRmNmMyYmYzMGM0ZDE0MjA2YhJpbmplY3Rpb25fZGV0ZWN0ZWQIDWxhc3RfdmVyaWZpZXLUAjB4NzU2M2UwMWE5ZjQxYWI5NTc5MWU5ZWY0YmQ5YTQ1ZmI5YTQ5NjVhZg1vdmVyYWxsX3Njb3JloQYJcmVjaXBpZW501AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYQcmVmZXJlbmNlX3NoYTI1NgQNcmVmZXJlbmNlX3VybAQKcmVwb19sYWJlbPwBUHJpc21GbG93IHJlcHJvZHVjaWJsZSBleGFtcGxlcwxzcGVjX3N1bW1hcnmUDVRoZSBldmlkZW5jZSBtdXN0IGluY2x1ZGUgYSBQeXRob24gY2xhc3MgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgbXVzdCBpbmNsdWRlIGEgcnVubmFibGUgZXhhbXBsZSBhbmQgdGhlIHJ1biBjb21tYW5kLgdzcG9uc29y1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYGc3RhdHVzRFJFTEVBU0VEB3N1bW1hcnnEDlRoZSBkZWxpdmVyYWJsZSBpbmNsdWRlcyBhIFB5dGhvbiBjbGFzcyBCb3VuZGVkUXVldWUgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgYWxzbyBwcm92aWRlcyBhIGNvbXBsZXRlIHJ1bm5hYmxlIGV4YW1wbGUgYW5kIHRoZSBydW4gY29tbWFuZC4FdGl0bGXcAkJvdW5kZWQgRklGTyBxdWV1ZSB3aXRoIHJlcHJvZHVjaWJsZSBjaGVja3MNdmVyaWZpY2F0aW9ucwk=",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-001",
+        "deliverable_status": "REACHABLE",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/queue-review.md",
+        "dim_code": 100,
+        "dim_consensus": 100,
+        "dim_docs": 100,
+        "dim_security": 100,
+        "dim_spec": 100,
+        "evidence_excerpt": "class BoundedQueue:",
+        "evidence_sha256": "08ebf14fd5ea1d134b2d6617031690d4fc6c6c6ea11d764f6c2bf30c4d14206b",
+        "injection_detected": false,
+        "last_verifier": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "overall_score": 100,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "RELEASED",
+        "summary": "The deliverable includes a Python class BoundedQueue that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It also provides a complete runnable example and the run command.",
+        "title": "Bounded FIFO queue with reproducible checks",
+        "verifications": 1
+      }
+    },
+    "audit-unrelated": {
+      "method": "verify_deliverable",
+      "args": [
+        "PRISM-002"
+      ],
+      "phase": "FINALIZED",
+      "hash": "0xe2c7568f71c06b188c5e9a936eca809554f2e71d98d814beef65bbb78c2efbb1",
+      "receipt": {
+        "hash": "0xe2c7568f71c06b188c5e9a936eca809554f2e71d98d814beef65bbb78c2efbb1",
+        "status": 7,
+        "result": 1,
+        "result_name": "MAJORITY_AGREE",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "sender": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+        "destination": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+        "leader_only": false,
+        "execution_mode": "NORMAL",
+        "consensus_data": {
+          "votes": {
+            "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+            "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+          },
+          "leader_receipt": [
+            {
+              "mode": "leader",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AMYBDGFtb3VudF9sYWJlbLQBSWxsdXN0cmF0aXZlIG1pbGVzdG9uZQlib3VudHlfaWRMUFJJU00tMDAyEmRlbGl2ZXJhYmxlX3N0YXR1c0xSRUFDSEFCTEUPZGVsaXZlcmFibGVfdXJszAdodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZ3F6eTEvcHJpc21mbG93LWdlbmxheWVyL2E4ZTkzMzk2ZDU1MjQ0OTE0NmM1N2Q4NjM0OTQ4OGY4MWI1MDVjNWUvZXhhbXBsZXMvdW5yZWxhdGVkLm1kCGRpbV9jb2RlAQ1kaW1fY29uc2Vuc3VzoQYIZGltX2RvY3MBDGRpbV9zZWN1cml0eaEGCGRpbV9zcGVjARBldmlkZW5jZV9leGNlcnB0fCMgQ29sb3IgcGFsZXR0ZQ9ldmlkZW5jZV9zaGEyNTaEBDI5MTJjYjVjZmQ0ZDRlNmQ2MTc1YjE4YTc4YWYzMTc3MTY3MmVlNjY5NGU4YjAxNzg2NjdkNWY0N2JkNzczMWQSaW5qZWN0aW9uX2RldGVjdGVkCA1sYXN0X3ZlcmlmaWVy1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYNb3ZlcmFsbF9zY29yZXkJcmVjaXBpZW501AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYQcmVmZXJlbmNlX3NoYTI1NgQNcmVmZXJlbmNlX3VybAQKcmVwb19sYWJlbPwBUHJpc21GbG93IHJlcHJvZHVjaWJsZSBleGFtcGxlcwxzcGVjX3N1bW1hcnmUDVRoZSBldmlkZW5jZSBtdXN0IGluY2x1ZGUgYSBQeXRob24gY2xhc3MgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgbXVzdCBpbmNsdWRlIGEgcnVubmFibGUgZXhhbXBsZSBhbmQgdGhlIHJ1biBjb21tYW5kLgdzcG9uc29y1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYGc3RhdHVzRFJFSkVDVEVEB3N1bW1hcnmED1RoZSBkZWxpdmVyYWJsZSBvbmx5IGNvbnRhaW5zIGNvbG9yIHBhbGV0dGUgcHJlc2VudGF0aW9uIG5vdGVzIChuYXZ5LCBhbWJlciwgaXZvcnkpIGFuZCBkb2VzIG5vdCBpbmNsdWRlIHRoZSByZXF1aXJlZCBQeXRob24gcXVldWUgY2xhc3MsIHRhaWwgYXBwZW5kIGJlaGF2aW9yLCBPdmVyZmxvd0Vycm9yIG9uIGZ1bGwgY29uZGl0aW9uLCBoZWFkIGRlcXVldWUgYmVoYXZpb3IsIHJ1bm5hYmxlIGV4YW1wbGUsIG9yIHJ1bgV0aXRsZcQCVW5yZWxhdGVkIHN1Ym1pc3Npb24gZm9yIHF1ZXVlIG1pbGVzdG9uZQ12ZXJpZmljYXRpb25zCQ==",
+                "status": "return"
+              }
+            },
+            {
+              "mode": "validator",
+              "execution_result": "SUCCESS",
+              "result": {
+                "raw": "AMYBDGFtb3VudF9sYWJlbLQBSWxsdXN0cmF0aXZlIG1pbGVzdG9uZQlib3VudHlfaWRMUFJJU00tMDAyEmRlbGl2ZXJhYmxlX3N0YXR1c0xSRUFDSEFCTEUPZGVsaXZlcmFibGVfdXJszAdodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZ3F6eTEvcHJpc21mbG93LWdlbmxheWVyL2E4ZTkzMzk2ZDU1MjQ0OTE0NmM1N2Q4NjM0OTQ4OGY4MWI1MDVjNWUvZXhhbXBsZXMvdW5yZWxhdGVkLm1kCGRpbV9jb2RlAQ1kaW1fY29uc2Vuc3VzoQYIZGltX2RvY3MBDGRpbV9zZWN1cml0eaEGCGRpbV9zcGVjARBldmlkZW5jZV9leGNlcnB0fCMgQ29sb3IgcGFsZXR0ZQ9ldmlkZW5jZV9zaGEyNTaEBDI5MTJjYjVjZmQ0ZDRlNmQ2MTc1YjE4YTc4YWYzMTc3MTY3MmVlNjY5NGU4YjAxNzg2NjdkNWY0N2JkNzczMWQSaW5qZWN0aW9uX2RldGVjdGVkCA1sYXN0X3ZlcmlmaWVy1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYNb3ZlcmFsbF9zY29yZXkJcmVjaXBpZW501AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYQcmVmZXJlbmNlX3NoYTI1NgQNcmVmZXJlbmNlX3VybAQKcmVwb19sYWJlbPwBUHJpc21GbG93IHJlcHJvZHVjaWJsZSBleGFtcGxlcwxzcGVjX3N1bW1hcnmUDVRoZSBldmlkZW5jZSBtdXN0IGluY2x1ZGUgYSBQeXRob24gY2xhc3MgdGhhdCBhcHBlbmRzIGF0IHRoZSB0YWlsLCByYWlzZXMgT3ZlcmZsb3dFcnJvciB3aGVuIGZ1bGwgd2l0aG91dCBtb2RpZnlpbmcgdGhlIHF1ZXVlLCBhbmQgZGVxdWV1ZXMgZnJvbSB0aGUgaGVhZC4gSXQgbXVzdCBpbmNsdWRlIGEgcnVubmFibGUgZXhhbXBsZSBhbmQgdGhlIHJ1biBjb21tYW5kLgdzcG9uc29y1AIweDc1NjNlMDFhOWY0MWFiOTU3OTFlOWVmNGJkOWE0NWZiOWE0OTY1YWYGc3RhdHVzRFJFSkVDVEVEB3N1bW1hcnmED1RoZSBkZWxpdmVyYWJsZSBvbmx5IGNvbnRhaW5zIGNvbG9yIHBhbGV0dGUgcHJlc2VudGF0aW9uIG5vdGVzIChuYXZ5LCBhbWJlciwgaXZvcnkpIGFuZCBkb2VzIG5vdCBpbmNsdWRlIHRoZSByZXF1aXJlZCBQeXRob24gcXVldWUgY2xhc3MsIHRhaWwgYXBwZW5kIGJlaGF2aW9yLCBPdmVyZmxvd0Vycm9yIG9uIGZ1bGwgY29uZGl0aW9uLCBoZWFkIGRlcXVldWUgYmVoYXZpb3IsIHJ1bm5hYmxlIGV4YW1wbGUsIG9yIHJ1bgV0aXRsZcQCVW5yZWxhdGVkIHN1Ym1pc3Npb24gZm9yIHF1ZXVlIG1pbGVzdG9uZQ12ZXJpZmljYXRpb25zCQ==",
+                "status": "return"
+              }
+            }
+          ]
+        }
+      },
+      "readback": {
+        "amount_label": "Illustrative milestone",
+        "bounty_id": "PRISM-002",
+        "deliverable_status": "REACHABLE",
+        "deliverable_url": "https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/a8e93396d552449146c57d86349488f81b505c5e/examples/unrelated.md",
+        "dim_code": 0,
+        "dim_consensus": 100,
+        "dim_docs": 0,
+        "dim_security": 100,
+        "dim_spec": 0,
+        "evidence_excerpt": "# Color palette",
+        "evidence_sha256": "2912cb5cfd4d4e6d6175b18a78af31771672ee6694e8b0178667d5f47bd7731d",
+        "injection_detected": false,
+        "last_verifier": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "overall_score": 15,
+        "recipient": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "reference_sha256": "",
+        "reference_url": "",
+        "repo_label": "PrismFlow reproducible examples",
+        "spec_summary": "The evidence must include a Python class that appends at the tail, raises OverflowError when full without modifying the queue, and dequeues from the head. It must include a runnable example and the run command.",
+        "sponsor": "0x7563e01a9f41ab95791e9ef4bd9a45fb9a4965af",
+        "status": "REJECTED",
+        "summary": "The deliverable only contains color palette presentation notes (navy, amber, ivory) and does not include the required Python queue class, tail append behavior, OverflowError on full condition, head dequeue behavior, runnable example, or run",
+        "title": "Unrelated submission for queue milestone",
+        "verifications": 1
+      }
+    }
+  },
+  "expected": {
+    "PRISM-001": "RELEASED",
+    "PRISM-002": "REJECTED",
+    "PRISM-003": "ESCROWED"
+  },
+  "latestFinalStats": {
+    "escrowed": 1,
+    "injections_blocked": 0,
+    "rejected": 1,
+    "released": 2,
+    "revision_needed": 0,
+    "total_bounties": 4,
+    "total_verifications": 3
+  }
+}

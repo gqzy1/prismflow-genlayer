@@ -31,11 +31,17 @@ for (const op of Object.values(journal.operations) as any[]) {
     if (op.method === 'verify_deliverable') {
       assert.equal(record.status, expected[id]);
       assert.equal(record.verifications, 1);
-      for (const [url, digest] of [[record.deliverable_url, record.evidence_sha256], [record.reference_url, record.reference_sha256]]) {
+      assert.equal(record.injection_detected, op === journal.operations['audit-injection']);
+      const weighted = Math.floor((55 * record.dim_spec + 20 * record.dim_code + 15 * record.dim_security + 10 * record.dim_docs) / 100);
+      assert.equal(record.overall_score,weighted);
+      for (const [url, digest, line, excerpt] of [[record.deliverable_url, record.evidence_sha256, record.evidence_line, record.evidence_excerpt], [record.reference_url, record.reference_sha256, record.reference_line, record.reference_excerpt]]) {
         if (!url) continue;
         const remote = await fetch(url);
         assert.equal(remote.status, 200);
-        assert.equal(sha256(new Uint8Array(await remote.arrayBuffer())), digest);
+        const bytes = new Uint8Array(await remote.arrayBuffer());
+        assert.equal(sha256(bytes), digest);
+        assert.ok(Number.isInteger(line) && line > 0);
+        assert.equal(new TextDecoder().decode(bytes).split(/\r?\n/)[line-1].trim().slice(0,160),excerpt);
       }
       verified.add(id);
     } else if (expected[id] === 'ESCROWED') {
@@ -46,5 +52,5 @@ for (const op of Object.values(journal.operations) as any[]) {
     console.log(id, op.method, op.hash, record.status);
 }
 assert.deepEqual([...verified].sort(), Object.keys(expected).sort());
-assert.deepEqual(Object.values(expected).sort(), ['ESCROWED','REJECTED','RELEASED']);
+assert.deepEqual(Object.values(expected).sort(), ['ESCROWED','REJECTED','REJECTED','RELEASED','REVISION_NEEDED']);
 console.log('Deployment, source, receipts, calldata, evidence hashes and latest-final states verified.');

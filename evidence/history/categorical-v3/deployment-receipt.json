@@ -1,0 +1,18 @@
+{
+  "hash": "0x53a8b7c7582561462b062226f438da78479a551b48bfd3b933bd752df7ccd2a5",
+  "status": 7,
+  "statusName": "FINALIZED",
+  "result_name": "MAJORITY_AGREE",
+  "txExecutionResultName": "FINISHED_WITH_RETURN",
+  "leader_only": false,
+  "execution_mode": "NORMAL",
+  "from_address": "0x7563e01a9f41ab95791E9Ef4bd9A45FB9A4965AF",
+  "contract_address": "0xa72387e8F5008817D938c3aBB3910AEFF3E21a06",
+  "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+  }
+}

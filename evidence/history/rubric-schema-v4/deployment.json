@@ -1,0 +1,10 @@
+{
+  "protocol": "prismflow-2",
+  "status": "DEPLOYED",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "sdk": "genlayer-js@2.0.0",
+  "address": "0x9738814185c928F787E5f79B4724aBEd0e94523C",
+  "sourceSha256": "added418591d931566768cebc9b65e9018678f2deee8b36a9ae9433c57dea62e",
+  "deployTransaction": "0xa80e9f3cd53ce8b21c9cc0a60156f84872bb28caeb2ca821c96664f3fa07d33a"
+}
