@@ -1,10 +1,12 @@
-# PrismFlow
+# PrismFlow V3
+
+[Open the live PrismFlow app](https://gqzy1.github.io/prismflow-genlayer/).
 
 PrismFlow records acceptance decisions for open-source and grant milestones. A sponsor fixes a rubric and attaches GitHub Raw deliverables pinned to full commit hashes. GenLayer validators independently fetch those files, compare exact SHA-256 snapshots and independently classify requirement coverage. An agreed, finalized verdict becomes an immutable audit record.
 
 ## Why GenLayer
 
-Validators independently fetch the deliverable and optional reference, match both SHA-256 digests, derive the same rubric results and assess whether the proposed citations support the findings. A citation is a one-based line number plus the first 160 characters of that trimmed line. The output stores separate line numbers and excerpts for the deliverable and reference.
+Validators independently fetch the deliverable and optional reference, match both SHA-256 digests, derive the same rubric results and assess whether the proposed citations support the findings. A citation is a one-based line number plus the first 160 characters of that trimmed line. The output stores separate line numbers and excerpts for the deliverable and reference. The final summary comes from the verified rubric signals and outcome. Validators independently derive it and reject altered or missing summaries.
 
 | Score | Weight | Recorded values |
 | --- | ---: | --- |
@@ -31,7 +33,7 @@ Open the link printed by Vite. For writes use a wallet on Stable StudioNet (6199
 
 The [contract](contracts/prismflow_escrow.py) retains its original method names. The state keys `ESCROWED` and `RELEASED` mean awaiting audit and approved. The remaining verdicts are `REVISION_NEEDED` and `REJECTED`. See [evidence](evidence/) for schema, lint and execution records. CLI transaction scripts use a local test signer and deliberate StudioNet opt-in.
 
-[Open the live PrismFlow app](https://gqzy1.github.io/prismflow-genlayer/). For browser testing without an extension, create a temporary test wallet from the wallet panel. Its key stays in memory and disappears when the page reloads. To verify the published release and replay its recorded transactions without writing to the chain, run `node --import tsx scripts/verify.ts`.
+For browser testing without an extension, create a temporary test wallet from the wallet panel. Its key stays in memory and disappears when the page reloads. To verify the published release and replay its recorded transactions without writing to the chain, run `node --import tsx scripts/verify.ts`.
 
 ## Live acceptance
 
@@ -43,6 +45,8 @@ The [contract](contracts/prismflow_escrow.py) retains its original method names.
 | PRISM-004 | Rejected | Evaluator-directed instruction flagged |
 | PRISM-005 | Awaiting audit | Reviewer walkthrough |
 
+Stable StudioNet 61999 contract: `0xecf46A9267770d6c637a78fbB57C995a3E7D1ADA`.
+
 [Release manifest](deployment.json) · [Receipts and readbacks](evidence/acceptance.json) · [Read-only verification](evidence/independent-verification.txt)
 
-Historical records, including earlier failures and browser verification, remain in [evidence/history](evidence/history/). Earlier contracts remain accessible at the addresses in their archived manifests. The current app uses the release recorded in the manifest.
+The verifier recalculates all seven aggregate metrics from five latest-final records and compares them with both get_stats() and the acceptance journal. Historical records, including earlier failures and browser verification, remain in [evidence/history](evidence/history/). Earlier contracts remain accessible at the addresses in their archived manifests. The current app uses the release recorded in the manifest.

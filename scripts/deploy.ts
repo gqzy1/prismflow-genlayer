@@ -13,8 +13,8 @@ if(!key||!/^0x[0-9a-fA-F]{64}$/.test(key))throw Error('Set STUDIO_PRIVATE_KEY lo
 const client=createClient({chain:studionet,endpoint:'https://studio.genlayer.com/api',account:createAccount(key as `0x${string}`)});
 await assertNetwork(client);
 await assertZeroCost(client);
-await mkdir('artifacts/v4',{recursive:true});
-const file='artifacts/v4/deployment-pending.json';
+await mkdir('artifacts/prismflow-3',{recursive:true});
+const file='artifacts/prismflow-3/deployment-pending.json';
 let pending:{hash:TxHash;sourceSha256:string};
 const source=await readFile('contracts/prismflow_escrow.py');
 const sourceSha256=createHash('sha256').update(source).digest('hex');
@@ -29,12 +29,12 @@ else{
 // Restarting resumes this same hash; no automatic re-deploy on timeout or failure.
 await client.waitForTransactionReceipt({hash:pending.hash as TransactionHash,waitUntil:"finalized",interval:5000,retries:180});
 const receipt=await client.getTransaction({hash:pending.hash as TransactionHash});
-await writeFile('artifacts/v4/deployment-receipt.json',JSON.stringify(receipt,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n');
+await writeFile('artifacts/prismflow-3/deployment-receipt.json',JSON.stringify(receipt,(_,v)=>typeof v==='bigint'?v.toString():v,2)+'\n');
 checkFinalReceipt(receipt,pending.hash);
 const r=receipt as unknown as Record<string,any>;
 if(String(r.from_address??r.sender).toLowerCase()!==client.account!.address.toLowerCase())throw Error('Deployment signer mismatch');
 const address=(r.data?.contract_address??r.txDataDecoded?.contractAddress??r.to_address??r.recipient) as Address;
 await verifySource(client,address,sourceSha256);
-const manifest={protocol:'prismflow-2',status:'DEPLOYED',chainId:61999,rpc:'https://studio.genlayer.com/api',sdk:'genlayer-js@2.0.0',address,sourceSha256,deployTransaction:pending.hash};
-await writeFile('artifacts/v4/deployment.json',JSON.stringify(manifest,null,2)+'\n');
+const manifest={protocol:'prismflow-3',status:'DEPLOYED',chainId:61999,rpc:'https://studio.genlayer.com/api',sdk:'genlayer-js@2.0.0',address,sourceSha256,deployTransaction:pending.hash};
+await writeFile('artifacts/prismflow-3/deployment.json',JSON.stringify(manifest,null,2)+'\n');
 console.log('Verified deployment written to artifacts/deployment.json');

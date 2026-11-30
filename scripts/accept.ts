@@ -5,7 +5,7 @@ import {TransactionHashVariant} from 'genlayer-js/types';
 import {assertZeroCost, studioFees, checkFinalReceipt, readCreatedId, verifySource, type TxHash} from '../frontend/src/chain/studionet.js';
 
 if (process.env.ENABLE_WRITE !== 'STABLE_STUDIONET_61999') throw Error('Explicit Studio acceptance opt-in required');
-const deployment = JSON.parse(await readFile('artifacts/v4/deployment.json','utf8'));
+const deployment = JSON.parse(await readFile('artifacts/prismflow-3/deployment.json','utf8'));
 const account = createAccount((await readFile('.local/key','utf8')).trim() as TxHash);
 const client = createClient({chain: studionet, endpoint: deployment.rpc, account});
 const commit = process.env.EVIDENCE_COMMIT ?? '';
@@ -13,7 +13,7 @@ if (!/^[a-f0-9]{40}$/.test(commit)) throw Error('A published full evidence commi
 const root = 'https://raw.githubusercontent.com/gqzy1/prismflow-genlayer/' + commit + '/examples/';
 await assertZeroCost(client);
 await verifySource(client, deployment.address, deployment.sourceSha256);
-const path = 'artifacts/v4/acceptance.json';
+const path = 'artifacts/prismflow-3/acceptance.json';
 const save = async () => writeFile(path, JSON.stringify(journal, (_, value) => typeof value === 'bigint' ? value.toString() : value, 2) + '\n');
 let journal: any;
 try { journal = JSON.parse(await readFile(path, 'utf8')); }

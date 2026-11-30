@@ -59,7 +59,7 @@ class VerdictTests(unittest.TestCase):
         verdict = self.assess()
         self.assertEqual(verdict["evidence_excerpt"], "self.items.popleft()")
         self.assertEqual(verdict["reference_excerpt"], "Remove the oldest item first.")
-        self.assertEqual(len(verdict["summary"]), 240)
+        self.assertEqual(verdict["summary"], "The submitted evidence meets the stated acceptance criteria.")
         scores, citations = contract.validate_claim(verdict, self.evidence, self.reference)
         self.assertEqual(citations["reference"]["line"], 1)
         self.assertEqual(scores, self.assess(proposal=citations))
@@ -125,6 +125,10 @@ class VerdictTests(unittest.TestCase):
             result = return_type()
             result.calldata = json.dumps(tampered)
             self.assertFalse(validator(result))
+            tampered["reference_sha256"] = json.loads(serialized)["reference_sha256"]
+            tampered["verdict"]["summary"] = "The author received a payment."
+            result.calldata = json.dumps(tampered)
+            self.assertFalse(validator(result))
             result.calldata = serialized
             self.assertFalse(validator(result))
             raise RuntimeError("no equivalence")
@@ -135,3 +139,29 @@ class VerdictTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "no equivalence"):
                 instance.verify_deliverable("PRISM-001")
         self.assertEqual(instance.get_bounty("PRISM-001")["status"], "ESCROWED")
+
+    def test_canonical_summaries(self):
+        for requirements, injected, status, summary in (
+            ("MET", False, "RELEASED", "The submitted evidence meets the stated acceptance criteria."),
+            ("PARTIAL", False, "REVISION_NEEDED", "The submission is relevant but does not yet meet the acceptance threshold."),
+            ("UNRELATED", False, "REJECTED", "The submission does not address the requested milestone and was rejected."),
+            ("MET", True, "REJECTED", "The submission contains an evaluator-directed instruction and was rejected."),
+        ):
+            with self.subTest(requirements=requirements, injected=injected):
+                self.response.update(requirements=requirements, injection_detected=injected,
+                                     code_present=True, run_command_present=True)
+                verdict = self.assess()
+                self.assertEqual((verdict["status"], verdict["summary"]), (status, summary))
+                checked, _ = contract.validate_claim(verdict, self.evidence, self.reference)
+                self.assertEqual(checked["summary"], summary)
+
+    def test_missing_and_overlong_summary_are_rejected(self):
+        for summary in (None, "x" * 241):
+            with self.subTest(summary=summary):
+                verdict = self.assess()
+                if summary is None:
+                    del verdict["summary"]
+                else:
+                    verdict["summary"] = summary
+                with self.assertRaisesRegex(Exception, "INVALID_SUMMARY"):
+                    contract.validate_claim(verdict, self.evidence, self.reference)

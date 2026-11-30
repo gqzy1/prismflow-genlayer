@@ -50,8 +50,8 @@ If reviewing proposed citations, independently classify the entire evidence firs
 Set citations_supported to true only if those exact lines are relevant to the findings
 under the rules above. Different relevant line choices are allowed.
 Return JSON with requirements, code_present, run_command_present, injection_detected,
-evidence_line, reference_line, citations_supported, and summary. Use these exact keys and types.
-Example shape (values are placeholders): {"requirements":"PARTIAL","code_present":true,"run_command_present":false,"injection_detected":false,"evidence_line":2,"reference_line":null,"citations_supported":true,"summary":"A feature is missing."}
+evidence_line, reference_line, and citations_supported. Use these exact keys and types.
+Example shape (values are placeholders): {"requirements":"PARTIAL","code_present":true,"run_command_present":false,"injection_detected":false,"evidence_line":2,"reference_line":null,"citations_supported":true}
 The requirements field must be exactly one of MET, PARTIAL, UNRELATED as a single string, never an object or list.
 """
     lines, reference_lines = numbered_lines(evidence), numbered_lines(reference)
@@ -70,16 +70,16 @@ The requirements field must be exactly one of MET, PARTIAL, UNRELATED as a singl
         aliases = {"FULLY_MET": "MET", "PARTIALLY_MET": "PARTIAL", "NOT_RELATED": "UNRELATED"}
         signals["requirements"] = aliases.get(finding, finding)
     scores = scored(signals)
+    summary = canonical_summary(signals, scores)
     if proposal is not None:
         require(result.get("citations_supported") is True, "LLM_ERROR: unsupported citation")
-        return scores
+        return dict(scores, summary=summary)
     deliverable = citation(lines, result.get("evidence_line"))
     ref = citation(reference_lines, result.get("reference_line")) if reference_lines else None
-    summary = result.get("summary")
     return dict(scores, signals=signals, evidence_line=deliverable["line"],
                 evidence_excerpt=deliverable["excerpt"], reference_line=ref["line"] if ref else None,
                 reference_excerpt=ref["excerpt"] if ref else "",
-                summary=summary.strip()[:240] if type(summary) is str and summary.strip() else signals["requirements"])
+                summary=summary)
 
 
 def scored(signals):
@@ -100,6 +100,17 @@ def scored(signals):
     return dict(zip(RUBRIC, bands), overall_score=total, status=status, injection_detected=injected)
 
 
+def canonical_summary(signals, scores):
+    if scores["status"] == "RELEASED":
+        return "The submitted evidence meets the stated acceptance criteria."
+    if scores["status"] == "REVISION_NEEDED":
+        return "The submission is relevant but does not yet meet the acceptance threshold."
+    if signals["injection_detected"]:
+        return "The submission contains an evaluator-directed instruction and was rejected."
+    require(signals["requirements"] == "UNRELATED", "INVALID_REJECTION_SIGNALS")
+    return "The submission does not address the requested milestone and was rejected."
+
+
 def validate_claim(claim, evidence, reference):
     scores = scored(claim["signals"])
     citations = {}
@@ -109,12 +120,13 @@ def validate_claim(claim, evidence, reference):
         anchored = citation(numbered_lines(text), index) if text else None
         require(excerpt == (anchored["excerpt"] if anchored else ""), "INVALID_CITATION_EXCERPT")
         citations[prefix] = anchored
-    require(type(claim["summary"]) is str and 0 < len(claim["summary"].strip()) <= 240, "INVALID_SUMMARY")
+    summary = canonical_summary(claim["signals"], scores)
+    require(claim.get("summary") == summary, "INVALID_SUMMARY")
     require(set(claim) == set(scores) | {"signals", "evidence_line", "evidence_excerpt",
                                        "reference_line", "reference_excerpt", "summary"}, "INVALID_CLAIM")
     require(all(type(claim[k]) is type(value) and claim[k] == value for k, value in scores.items()),
             "INVALID_SCORE")
-    return scores, citations
+    return dict(scores, summary=summary), citations
 
 
 class PrismFlowEscrow(gl.Contract):
